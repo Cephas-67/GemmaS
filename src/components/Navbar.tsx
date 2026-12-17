@@ -22,7 +22,7 @@ export function Navbar() {
   const [hovered, setHovered] = useState(false);
   const lastY = useRef(0);
 
-  // Détecte la capacité hover. Lu une fois au mount — pas besoin d'écouter
+  // Détecte la capacité hover. Lu une fois au mount · pas besoin d'écouter
   // les changements (un device ne devient pas tactile en cours de session).
   const [supportsHover] = useState(() =>
     typeof window !== "undefined"
@@ -32,11 +32,15 @@ export function Navbar() {
 
   const expanded = !collapsed || hovered;
 
+  // Préfixées par `/` : Navbar/Footer/MobileMenu sont montés sur toutes les
+  // routes (via Providers), pas seulement la page d'accueil. Un `href="#services"`
+  // nu ne fonctionne que si on est déjà sur `/` ; `/#services` navigue vers
+  // la home puis saute à l'ancre, y compris depuis /mentions-legales etc.
   const links = [
-    { key: "nav.services", href: "#services" },
-    { key: "nav.how", href: "#how" },
-    { key: "nav.about", href: "#about" },
-    { key: "nav.poles", href: "#poles" },
+    { key: "nav.services", href: "/#services" },
+    { key: "nav.how", href: "/#how" },
+    { key: "nav.about", href: "/#team" },
+    { key: "nav.poles", href: "/#poles-excellence" },
   ] as const;
 
   useEffect(() => {
@@ -87,7 +91,7 @@ export function Navbar() {
           role={!expanded ? "button" : undefined}
           aria-label={!expanded ? t("nav.openMenu") : undefined}
         >
-          {/* Logo — ancre du morph. En mode bulle, on le positionne en absolute
+          {/* Logo · ancre du morph. En mode bulle, on le positionne en absolute
               au centre du carré pour un centrage pixel-exact (le flex flow
               de la pill expanded laisse un léger biais à gauche sur certaines
               tailles à cause du ratio du SVG). */}
@@ -101,7 +105,7 @@ export function Navbar() {
             <Logo showLabel={false} />
           </motion.div>
 
-          {/* Contenu expanded — apparaît/disparaît en fondu */}
+          {/* Contenu expanded · apparaît/disparaît en fondu */}
           <AnimatePresence initial={false}>
             {expanded && (
               <motion.div
@@ -130,7 +134,7 @@ export function Navbar() {
                   <LanguageToggle />
                 </div>
 
-                {/* Burger mobile — bouton plat, pas de carte glass derrière */}
+                {/* Burger mobile · bouton plat, pas de carte glass derrière */}
                 <button
                   type="button"
                   onClick={() => setOpen(true)}

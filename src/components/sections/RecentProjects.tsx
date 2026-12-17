@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { Container } from "@/components/ui/Container";
-import { CTAButton } from "@/components/ui/CTAButton";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectPagination } from "@/components/projects/ProjectPagination";
-import { defaultProjects } from "@/components/projects/data";
-import type { Project } from "@/components/projects/types";
+import { defaultProjects, type Project } from "@/data/projects";
+import { useLang } from "@/contexts/LanguageContext";
+import SplitText from "@/components/effects/SplitText";
 
+// Plus de bouton sous la grille : il menait vers « # », et les projets se
+// consultent déjà dans la grille elle-même.
 type RecentProjectsProps = {
   title?: string;
   projects?: Project[];
-  ctaLabel?: string;
-  ctaHref?: string;
 };
 
 // Section "Projets récents" · une seule ProjectCard par projet visible,
@@ -23,11 +23,11 @@ type RecentProjectsProps = {
 // chaque carte garde la même clé react à travers les rendus, `layout` (voir
 // ProjectCard) anime le déplacement en douceur.
 export default function RecentProjects({
-  title = "Projets récents",
+  title,
   projects = defaultProjects,
-  ctaLabel = "Explorer le portfolio",
-  ctaHref = "#",
 }: RecentProjectsProps) {
+  const { t } = useLang();
+  const resolvedTitle = title ?? t("recentProjects.title");
   const [featuredId, setFeaturedId] = useState(projects[0]?.id);
   const [thumbIds, setThumbIds] = useState(() => projects.slice(1, 4).map((p) => p.id));
 
@@ -56,7 +56,7 @@ export default function RecentProjects({
           id="recent-projects-title"
           className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-medium tracking-[-0.025em]"
         >
-          {title}
+          <SplitText text={resolvedTitle} />
         </h2>
 
         <div className="recent-projects-grid mt-10">
@@ -82,16 +82,6 @@ export default function RecentProjects({
             label={featured.name}
             style={{ gridArea: "pagination", order: 1 }}
           />
-        </div>
-
-        <div className="mt-10 flex w-full gap-5">
-          <CTAButton
-            as="a"
-            href={ctaHref}
-            className="mt-1 ml-auto bg-brand-green text-white hover:bg-brand-green-deep"
-          >
-            {ctaLabel}
-          </CTAButton>
         </div>
       </Container>
     </section>

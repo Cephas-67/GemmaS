@@ -21,8 +21,8 @@ export const faqs: FAQItem[] = [
     aEn: "5 days on average once we have the content. Our modern toolchain lets us ship in a week what a traditional agency takes three to deliver.",
   },
   {
-    q: "Vous travaillez avec qui ?",
-    qEn: "Who are your clients?",
+    q: "Avec qui travaillez-vous ?",
+    qEn: "Who do you work with?",
     a: "PME béninoises, startups, indépendants, diaspora africaine, ONG. Toute structure qui veut une présence numérique sérieuse, sans usine à gaz.",
     aEn: "Beninese SMEs, startups, freelancers, African diaspora, NGOs. Anyone who wants a serious digital presence without the bloat.",
   },
@@ -33,8 +33,8 @@ export const faqs: FAQItem[] = [
     aEn: "Modern stack: React, Next.js, TypeScript for web, React Native for mobile, Python and Supabase on the backend. The choice depends on context, never trends.",
   },
   {
-    q: "Vous faites aussi de l'IA ?",
-    qEn: "Do you work with AI?",
+    q: "Faites-vous aussi de l'IA ?",
+    qEn: "Do you also do AI?",
     a: "Oui, c'est même un de nos pôles. Agents conversationnels, automatisations n8n, intégrations OpenAI ou Anthropic dans vos outils internes.",
     aEn: "Yes, it's one of our core areas. Chatbots, n8n automations, OpenAI or Anthropic integrations into your internal tools.",
   },
@@ -53,7 +53,7 @@ export const faqs: FAQItem[] = [
   {
     q: "Êtes-vous une agence ou un studio ?",
     qEn: "Are you an agency or a studio?",
-    a: "Une petite équipe de 5 co-fondateurs basés à Cotonou. Agilité, rapidité, proximité directe avec ceux qui codent : ce qu'on perd en taille on le gagne en réactivité.",
-    aEn: "A small team of 5 co-founders based in Cotonou. Agility, speed, direct access to the people writing the code: what we lack in size we make up in responsiveness.",
+    a: "Un studio de développement logiciel. On ne fait pas que des projets clients : on développe aussi nos propres produits, comme e-freeshop.com, notre marketplace de composants et templates pensée pour les créateurs africains, avec paiement Mobile Money intégré. La même exigence s'applique aux deux.",
+    aEn: "A software development studio. We don't just handle client projects: we also build our own products, like e-freeshop.com, our marketplace for components and templates built for African creators, with native Mobile Money payments. The same standard applies to both.",
   },
 ];
